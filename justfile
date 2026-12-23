@@ -120,3 +120,12 @@ _load-path:
           (when (member lib (split-string (getenv "REQUIRED")))
             (error "Cannot locate %s; set EMACS_LOAD_PATH" lib))))' \
       {{ required }} {{ optional }})"
+
+# Throwaway comparison. Pass "step" to pause at each observation.
+prototype-attach mode="auto":
+    #!/usr/bin/env bash
+    set -eu
+    unset HC_TERMINAL_ID HC_TERMINAL_SOCKET HC_SCOPE HC_SOCKET
+    export HC_SESSION="wf-$(uuidgen | cut -c1-12)"
+    trap 'hc server stop' EXIT
+    WF_MODE={{quote(mode)}} {{emacs}} -Q --batch $({{just_executable()}} _load-path) -l spike/attach.el
