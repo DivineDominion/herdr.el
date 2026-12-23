@@ -1,12 +1,15 @@
 # herdr.el
 
+This fork is becoming an Emacs frontend for herdr-core (`hc`) only. The plan is the map at https://github.com/DivineDominion/herdr.el/issues/10. The inherited code targets the `herdr` multiplexer: the map says which files are reused and which only show the intended behaviour.
+
 This file and `docs/agents/` exist only on the fork, `DivineDominion/herdr.el`. Keep them out of anything proposed to `roman/herdr.el`.
 
 ## Branches
 
 - `origin` is upstream, `roman/herdr.el`. `fork` is `DivineDominion/herdr.el`, the only remote to push to.
-- Cut branches meant for upstream from `origin/master`, never from the fork's `master`, which carries these files.
-- `just check` must pass on every branch of a stack. If it cannot find a dependency, set `EMACS_LOAD_PATH` to `-L <dir>` flags that also cover transitive dependencies such as `cond-let`, `llama` and `compat`.
+- Work on the hc frontend starts from the fork's `master`. It is not proposed upstream.
+- Cut small fixes meant for upstream from `origin/master`, never from the fork's `master`, which carries these files.
+- `just check` must pass on every branch. If it cannot find a dependency, set `EMACS_LOAD_PATH` to `-L <dir>` flags that also cover transitive dependencies such as `cond-let`, `llama` and `compat`.
 
 ## Testing against a live backend
 
