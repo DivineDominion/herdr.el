@@ -1,6 +1,6 @@
 # herdr.el
 
-This fork is becoming an Emacs frontend for herdr-core (`hc`) only. The plan is the map at https://github.com/DivineDominion/herdr.el/issues/10. The inherited code targets the `herdr` multiplexer: the map says which files are reused and which only show the intended behaviour.
+**This fork is archived.** The Emacs frontend for herdr-core (`hc`) continues in [herdrel](https://github.com/ChyuWei/herdrel), which already covers what was planned here. Do not start new work in this repository. The code targets the separate `herdr` multiplexer, and the guidance below is kept for reference.
 
 This file and `docs/agents/` exist only on the fork, `DivineDominion/herdr.el`. Keep them out of anything proposed to `roman/herdr.el`.
 
